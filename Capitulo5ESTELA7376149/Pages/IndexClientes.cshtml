@@ -1,0 +1,34 @@
+﻿@page
+@model Capitulo5ESTELA7376149.Pages.IndexClientesModel
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+
+<h1>Clientes del sistema</h1>
+
+<p>
+    <a class="btn btn-primary mb-3" asp-page="/CrearCliente">Nuevo Cliente</a>
+</p>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Cantidad Compras</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Cliente)
+        {
+            <tr>
+                <td>@item.nombre</td>
+                <td>@item.telefono</td>
+                <td>@item.email</td>
+                <td>@item.cantidadCompras</td>
+            </tr>
+        }
+    </tbody>
+</table>

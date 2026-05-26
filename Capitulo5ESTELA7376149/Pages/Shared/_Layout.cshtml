@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Sistema de Gestión Razor</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+
+    <style>
+            .sidebar {
+                background: #C827F5;
+                min-width: 220px;
+                min-height: 100vh;
+            }
+
+            .nav-link {
+                color: white !important;
+                padding: 12px;
+                border-radius: 8px;
+                transition: 0.3s;
+            }
+
+                .nav-link:hover {
+                    background: #C827F5;
+                    padding-left: 18px;
+                }
+
+            hr {
+                border-color: rgba(255,255,255,0.3);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar p-3">
+            <h4 class="text-white text-center">Dashboard</h4>
+            <hr>
+
+            <ul class="nav flex-column">
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/Index">
+                        Gestión - Razor
+                    </a>
+                </li>
+
+                <hr>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/IndexOficinas">
+                        Oficinas
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/IndexEmpleados">
+                        Emp. Contables
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/IndexDevelopers">
+                        Emp. Developers
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" asp-page="/IndexClientes">
+                        Clientes
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="p-4 w-100">
+            @RenderBody()
+        </div>
+
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+﻿@page
+@model Capitulo5ESTELA7376149.Pages.CrearEmpleadoDeveloperModel
+@{
+    ViewData["Title"] = "Nuevo Empleado Developer";
+}
+
+<h1>Nuevo Empleado Developer</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" asp-page="/CrearEmpleadoDeveloper">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.Nombre" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.Nombre" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.Edad" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.Edad" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.Email" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.Email" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.Direccion" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.Direccion" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.Telefono" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.Telefono" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.Departamento" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.Departamento" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.BugsReparados" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.BugsReparados" class="form-control" />
+            </div>
+            <div class="form-group mb-2">
+                <label asp-for="EmpleadoDeveloper.AplicacionesCreadas" class="control-label"></label>
+                <input asp-for="EmpleadoDeveloper.AplicacionesCreadas" class="form-control" />
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Guardar" class="btn btn-success" />
+                <a class="btn btn-secondary ms-2" asp-page="/IndexDevelopers">Ver Lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

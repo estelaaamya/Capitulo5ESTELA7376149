@@ -1,0 +1,31 @@
+﻿@page
+@model Capitulo5ESTELA7376149.Pages.IndexOficinasModel
+@{
+    ViewData["Title"] = "Oficinas";
+}
+
+<h1>Oficinas del sistema</h1>
+
+<p>
+    <a class="btn btn-primary mb-3" asp-page="/CrearOficina">Nueva Oficina</a>
+</p>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Ubicación</th>
+            <th>Cantidad Máx. Empleados</th>
+            <th>Atención a Clientes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Oficina)
+        {
+            <tr>
+                <td>@item.ubicacion</td>
+                <td>@item.cantidadMaximaEmpleados</td>
+                <td>@(item.atencionClientes ? "Sí" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>

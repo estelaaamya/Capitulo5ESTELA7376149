@@ -1,0 +1,44 @@
+﻿@page
+@model Capitulo5ESTELA7376149.Pages.CrearOficinaModel
+@{
+    ViewData["Title"] = "CrearOficina";
+}
+
+<h1>CrearOficina</h1>
+
+<h4>Oficina</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Oficina.ubicacion" class="control-label"></label>
+                <input asp-for="Oficina.ubicacion" class="form-control" />
+                <span asp-validation-for="Oficina.ubicacion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Oficina.cantidadMaximaEmpleados" class="control-label"></label>
+                <input asp-for="Oficina.cantidadMaximaEmpleados" class="form-control" />
+                <span asp-validation-for="Oficina.cantidadMaximaEmpleados" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Oficina.atencionClientes" /> @Html.DisplayNameFor(model => model.Oficina.atencionClientes)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+

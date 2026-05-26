@@ -1,0 +1,32 @@
+﻿@page
+@model Capitulo5ESTELA7376149.Pages.IndexDevelopersModel
+@{
+    ViewData["Title"] = "Empleados Developers";
+}
+
+<h1>Empleados Developers</h1>
+<a class="btn btn-success mb-3" asp-page="/CrearEmpleadoDeveloper">Nuevo Developer</a>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Email</th>
+            <th>Bugs Reparados</th>
+            <th>Aplicaciones Creadas</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.EmpleadosDeveloper)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Edad</td>
+                <td>@item.Email</td>
+                <td>@item.BugsReparados</td>
+                <td>@item.AplicacionesCreadas</td>
+            </tr>
+        }
+    </tbody>
+</table>
